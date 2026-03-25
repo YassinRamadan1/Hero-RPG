@@ -7,6 +7,9 @@
         mc:Ignorable="d"
         FontSize="11pt"
         Title="Hero" Width="960" Height="540">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibility"/>
+    </Window.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -68,7 +71,41 @@
             </Border>
         </Grid>
         <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Content="Menu" Background="AliceBlue"/>
-        <Label Grid.Row="2" Grid.Column="0" Content="Inventory/Quests" Background="Bisque"/>
-        <Label Grid.Row="2" Grid.Column="1" Content="Combat/Movement Controls" Background="BlueViolet"/>
+        <Grid Grid.Row="2" Grid.Column="0" Background="Bisque">
+            <TabControl>
+                <TabItem Header="Inventory">
+                    <DataGrid ItemsSource="{Binding CurrentPlayer.Inventory}" AutoGenerateColumns="False" HeadersVisibility="Column">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </TabItem>
+            </TabControl>
+        </Grid>
+        <Grid Grid.Row="2" Grid.Column="1" Background="BlueViolet">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Row="0" Grid.Column="1" Width="65" Height="25" Margin="10" VerticalAlignment="Bottom" Click="OnClick_MoveNorth"
+                        Visibility="{Binding HasNorthLocation, Converter={StaticResource BooleanToVisibility}}" Content="North"/>
+                <Button Grid.Row="1" Grid.Column="1" Width="65" Height="25" Margin="10" Click="OnClick_MoveSouth"
+                        Visibility="{Binding HasSouthLocation, Converter={StaticResource BooleanToVisibility}}" Content="South"/>
+                <Button Grid.Row="1" Grid.Column="2" Width="65" Height="25" Margin="10" HorizontalAlignment="Left" Click="OnClick_MoveEast"
+                        Visibility="{Binding HasEastLocation, Converter={StaticResource BooleanToVisibility}}" Content="East"/>
+                <Button Grid.Row="1" Grid.Column="0" Width="65" Height="25" Margin="10" HorizontalAlignment="Right" Click="OnClick_MoveWest" 
+                        Visibility="{Binding HasWestLocation, Converter={StaticResource BooleanToVisibility}}" Content="West"/>
+            </Grid>
+        </Grid>
     </Grid>
 </Window>

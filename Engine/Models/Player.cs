@@ -4,10 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.ComponentModel;
+using System.Collections.ObjectModel;
 
 namespace Engine.Models
 {
-    public class Player : INotifyPropertyChanged
+    public class Player : NotificationClass
     {
         public enum PlayerClass : byte
         {
@@ -23,9 +24,10 @@ namespace Engine.Models
         public string Name
         { 
             get { return _name; }
-            set {
+            set 
+            {
                 _name = value;
-                OnPropertyChanged("Name");
+                OnPropertyChanged(nameof(Name));
             } 
         }
         public PlayerClass CharacterType
@@ -34,7 +36,7 @@ namespace Engine.Models
             set
             {
                 _characterType = value;
-                OnPropertyChanged("CharacterType");
+                OnPropertyChanged(nameof(CharacterType));
             }
         }
         public int ExperiencePoints
@@ -43,7 +45,7 @@ namespace Engine.Models
             set
             {
                 _experiencePoints = value;
-                OnPropertyChanged("ExperiencePoints");
+                OnPropertyChanged(nameof(ExperiencePoints));
             }
         }
         public int HitPoints
@@ -52,7 +54,7 @@ namespace Engine.Models
             set
             {
                 _hitPoints = value;
-                OnPropertyChanged("HitPoints");
+                OnPropertyChanged(nameof(HitPoints));
             }
         }
         public int Level
@@ -61,7 +63,7 @@ namespace Engine.Models
             set
             {
                 _level = value;
-                OnPropertyChanged("Level");
+                OnPropertyChanged(nameof(Level));
             }
         }
         public int Gold
@@ -70,15 +72,15 @@ namespace Engine.Models
             set
             {
                 _gold = value;
-                OnPropertyChanged("Gold");
+                OnPropertyChanged(nameof(Gold));
             }
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        public ObservableCollection<GameItem> Inventory { get; set; }
 
-        protected virtual void  OnPropertyChanged(string propertyName)
+        public Player()
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            Inventory = new ObservableCollection<GameItem>();
         }
     }
 }
