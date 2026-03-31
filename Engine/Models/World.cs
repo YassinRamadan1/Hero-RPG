@@ -18,7 +18,7 @@ namespace Engine.Models
             newLocation.YCoordinate = yCoordinate;
             newLocation.Name = name;
             newLocation.Description = description;
-            newLocation.ImageName = imageName;
+            newLocation.ImageName = String.Format("pack://application:,,,/Engine;component/Images/Locations/{0}", imageName);
             _locations.Add(newLocation);
         }
 

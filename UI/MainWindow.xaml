@@ -20,6 +20,11 @@
             <ColumnDefinition Width="2*"/>
             <ColumnDefinition Width="7*"/>
         </Grid.ColumnDefinitions>
+        
+        <!-- Menu -->
+        <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Content="Menu" Background="AliceBlue"/>
+        
+        <!-- Player Stats -->
         <Grid Grid.Row="1" Grid.Column="0" Background="Aquamarine">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
@@ -47,6 +52,8 @@
             <Label Grid.Row="5" Grid.Column="0" Content="Gold:"/>
             <Label Grid.Row="5" Grid.Column="1" Content="{Binding CurrentPlayer.Gold}"/>
         </Grid>
+        
+        <!-- Location/Monster/Message Info -->
         <Grid Grid.Row="1" Grid.Column="1" Background="Chartreuse">
             <Grid.RowDefinitions>
                 <RowDefinition Height="*"/>
@@ -56,6 +63,8 @@
                 <ColumnDefinition Width="3*"/>
                 <ColumnDefinition Width="2*"/>
             </Grid.ColumnDefinitions>
+
+            <!-- Location -->
             <Border Grid.Row="0" Grid.Column="1" BorderBrush="Gainsboro" BorderThickness="1">
                 <Grid Margin="3">
                     <Grid.RowDefinitions>
@@ -69,8 +78,41 @@
                     <TextBlock Grid.Row="2" HorizontalAlignment="Center" Text="{Binding CurrentLocation.Description}" TextWrapping="Wrap"/>
                 </Grid>
             </Border>
+
+            <!-- Monster -->
+            <Border Grid.Row="1" Grid.Column="1" BorderBrush="Gainsboro" BorderThickness="1">
+                <Grid Margin="3">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" HorizontalAlignment="Center" Text="{Binding CurrentMonster.Name}" TextWrapping="Wrap"/>
+                    <Image Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" 
+                           Source="{Binding CurrentMonster.ImageName}"/>
+                    <StackPanel Grid.Row="2" Visibility="{Binding HasMonster, Converter={StaticResource BooleanToVisibility}}"
+                                Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock Text="Remaining HitPoints: "/>
+                        <TextBlock Text="{Binding CurrentMonster.HitPoints}"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <!-- Messages -->
+            <Border Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" BorderBrush="Gainsboro" BorderThickness="1">
+                <RichTextBox x:Name="GameMessages"
+                             Background="Beige"
+                             VerticalScrollBarVisibility="Auto">
+                    <RichTextBox.Resources>
+                        <Style TargetType="{x:Type Paragraph}">
+                            <Setter Property="Margin" Value="0"/>
+                        </Style>
+                    </RichTextBox.Resources>
+                </RichTextBox>
+            </Border>
         </Grid>
-        <Label Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Content="Menu" Background="AliceBlue"/>
+
+        <!-- Inventory/Quests -->
         <Grid Grid.Row="2" Grid.Column="0" Background="Bisque">
             <TabControl>
                 <TabItem Header="Inventory">
@@ -80,13 +122,24 @@
                         </DataGrid.Columns>
                     </DataGrid>
                 </TabItem>
+                <TabItem Header="Quests">
+                    <DataGrid ItemsSource="{Binding CurrentPlayer.Quests}" AutoGenerateColumns="False" HeadersVisibility="Column">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Name" Binding="{Binding Quest.Name}" Width="*"/>
+                            <DataGridTextColumn Header="Done?" Binding="{Binding IsDone}" Width="Auto"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </TabItem>
             </TabControl>
         </Grid>
+
+        <!-- Controls -->
         <Grid Grid.Row="2" Grid.Column="1" Background="BlueViolet">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
+            <!-- Movement -->
             <Grid Grid.Column="1">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"/>
@@ -105,6 +158,18 @@
                         Visibility="{Binding HasEastLocation, Converter={StaticResource BooleanToVisibility}}" Content="East"/>
                 <Button Grid.Row="1" Grid.Column="0" Width="65" Height="25" Margin="10" HorizontalAlignment="Right" Click="OnClick_MoveWest" 
                         Visibility="{Binding HasWestLocation, Converter={StaticResource BooleanToVisibility}}" Content="West"/>
+            </Grid>
+            <!-- Weapon/Attack -->
+            <Grid Grid.Column="0" HorizontalAlignment="Center" VerticalAlignment="Center"
+                  Visibility="{Binding HasMonster, Converter={StaticResource BooleanToVisibility}}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="50"/>
+                </Grid.ColumnDefinitions>
+                <ComboBox Grid.Column="0" ItemsSource="{Binding CurrentPlayer.Weapons}" SelectedItem="{Binding CurrentWeapon}"
+                          DisplayMemberPath="Name"/>
+                <Button Grid.Column="2" Content="Attack" Click="OnClick_AttackMonster"/>
             </Grid>
         </Grid>
     </Grid>
